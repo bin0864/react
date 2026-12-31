@@ -1,59 +1,65 @@
-.container {
-    background-color: #eee;
-    /* height: 100vh; */
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    gap:10px
-}
-.container > *{
-    /* flex: 1; */
-    padding:20px 0;
-    color:#fff
-}
-header {
-    background-color: red;
-}
-nav{
-    background-color: skyblue;
-}
-.content {
-    padding: 0;
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    grid-template-rows: 200px 200px;
-    grid-template-areas: 
-        "section aside"
-        "article aside"
-    ;
-    gap:10px;
+* { margin: 0; box-sizing: border-box; }
 
+body {
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  background: #111;
+  color: #fff;
 }
+
 section {
-    grid-area: section;
-    background-color: blue;
-    padding: 10px;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-section ul{
-    display: flex;
-    gap: 10px;
+.spin {
+  width: 100%;
+  height: 100vh;
 }
 
-section ul li{
-    flex:1;
-    background-color: #606060;
+.tower {
+    position: relative;
+    /* 글자와 버튼의 기준 */
+    background: #ffe8cc;
 }
 
-article {
-    grid-area: article;
-    background-color: orange;
+/* 폰에서 위아래로 밀면 페이지가 스크롤되게 */
+.tower canvas {
+    touch-action: pan-y !important;
 }
 
-aside {
-    grid-area: aside;
-    background-color: gray;
+/* 글자를 Canvas 위에 겹치기 (글자는 3단계에서 넣음) */
+.tower h2 {
+    position: absolute;
+    top: 8vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #343a40;
+    font-size: clamp(28px, 4vw, 56px);
+    pointer-events: none;
+    /* 마우스가 글자를 지나 Canvas에 닿게 */
 }
-footer {
-    background-color: rgb(255, 111, 0);
+
+/* 다시 쌓기 버튼: 아래 가운데 (버튼은 3단계에서 넣음) */
+.tower button {
+    position: absolute;
+    bottom: 6vh;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 8px;
+    background: #343a40;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }
+
+/* 버튼에 마우스를 올렸을 때 */
+.tower button:hover {
+    background: #d9480f;
